@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import Ticker from './Ticker';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
@@ -14,10 +15,11 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-infection focus:px-4 focus:py-2 focus:text-void"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-geo focus:px-4 focus:py-2 focus:text-ink"
       >
         Skip to content
       </a>
+      <Ticker />
       <Navbar />
       <main id="content" className="flex-1">
         <Outlet />

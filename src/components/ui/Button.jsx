@@ -11,7 +11,6 @@ export default function Button({
   children
 }) {
   const classes = `btn btn-${variant} ${size === 'small' ? 'btn-small' : ''}`;
-  const wrapper = `btn-wrap ${variant === 'primary' ? 'btn-wrap-glow' : ''} ${className}`;
 
   let control;
   if (to) {
@@ -34,5 +33,5 @@ export default function Button({
     );
   }
 
-  return <span className={wrapper}>{control}</span>;
+  return <span className={`btn-wrap ${className}`}>{control}</span>;
 }

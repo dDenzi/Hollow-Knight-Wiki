@@ -1,6 +1,6 @@
 function Block({ block }) {
   if (block.type === 'subheading') {
-    return <h3 className="pt-2 text-lg font-semibold text-bone">{block.text}</h3>;
+    return <h3 className="pt-2 text-lg font-bold">{block.text}</h3>;
   }
 
   if (block.type === 'list') {
@@ -8,7 +8,7 @@ function Block({ block }) {
       <ul className="space-y-2">
         {block.items.map((item, index) => (
           <li key={index} className="flex gap-3">
-            <span className="diamond accent-bg mt-3 size-1.5 shrink-0" aria-hidden="true" />
+            <span className="mt-2.5 size-2.5 shrink-0 rounded-full border-2 border-ink bg-(--accent)" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}
@@ -18,20 +18,20 @@ function Block({ block }) {
 
   if (block.type === 'table') {
     return (
-      <div className="overflow-x-auto border border-shell">
+      <div className="overflow-x-auto rounded-lg border-2 border-ink">
         <table className="w-full min-w-max text-left text-base">
           {block.header && (
-            <thead className="bg-deepnest font-display text-sm text-ash">
+            <thead className="bg-paper-dark font-display text-sm">
               <tr>
                 {block.header.map((cell, index) => (
-                  <th key={index} className="px-4 py-3 font-semibold">
+                  <th key={index} className="px-4 py-3 font-bold">
                     {cell}
                   </th>
                 ))}
               </tr>
             </thead>
           )}
-          <tbody className="divide-y divide-shell">
+          <tbody className="divide-y-2 divide-dotted divide-ink/35">
             {block.rows.map((row, rowIndex) => (
               <tr key={rowIndex}>
                 {row.map((cell, cellIndex) => (
@@ -52,14 +52,14 @@ function Block({ block }) {
 
 export default function ArticleBody({ sections }) {
   return (
-    <div className="border-t border-shell">
+    <div className="border-t-2 border-dotted border-ink/35">
       {sections.map((section, index) => (
         <details key={`${section.heading}-${index}`} open={index < 3} className="article-section">
           <summary>
-            <span className="marker" aria-hidden="true" />
-            <h2 className="text-2xl text-bone">{section.heading || 'Overview'}</h2>
+            <span className="marker-dot" aria-hidden="true" />
+            <h2 className="text-2xl font-bold">{section.heading || 'Overview'}</h2>
           </summary>
-          <div className="max-w-3xl space-y-4 pb-8 pl-7">
+          <div className="max-w-3xl space-y-4 pb-8 pl-8">
             {section.blocks.map((block, blockIndex) => (
               <Block key={blockIndex} block={block} />
             ))}

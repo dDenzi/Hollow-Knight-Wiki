@@ -77,27 +77,24 @@ export default function ListPage({ section }) {
 
   return (
     <div style={{ '--accent': section.hue }}>
-      <header className="relative overflow-hidden border-b border-shell">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(600px 300px at 85% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%)'
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto flex max-w-7xl items-end gap-8 px-5 py-14 sm:px-8 sm:py-20">
-          <Glyph name={section.glyph} className="accent-text hidden size-24 shrink-0 sm:block" />
+      <header className="mx-auto max-w-7xl px-5 pb-8 pt-16 sm:px-8 sm:pt-20">
+        <div className="flex items-end gap-7">
+          <span className="coin-badge hidden sm:grid">
+            <Glyph name={section.glyph} className="size-12" />
+          </span>
           <div>
-            <h1 className="text-5xl font-black sm:text-7xl">{section.label}</h1>
-            <p className="mt-4 max-w-2xl text-2xl text-ash">{section.blurb}</p>
+            <h1 className="text-5xl font-black sm:text-7xl">
+              <span className="marker">{section.label}</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-2xl text-ash">{section.blurb}</p>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-        <div className="plaque">
-          <div className="plaque-body space-y-5 p-5 sm:p-6">
+      <div className="mx-auto max-w-7xl px-5 pb-6 sm:px-8">
+        <div className="paper cut-c relative p-5 sm:p-6">
+          <span className="tape -top-3 left-10 -rotate-3" aria-hidden="true" />
+          <div className="space-y-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center">
               <div className="flex-1">
                 <SearchBar value={draft} onChange={handleSearch} label={section.searchLabel} />
@@ -124,7 +121,7 @@ export default function ListPage({ section }) {
           )}
         </div>
 
-        <div className="mt-6">
+        <div className="mt-8">
           {loading && <SkeletonGrid />}
           {error && <ErrorState message={error.message} onRetry={reload} />}
           {ready && filtered.length === 0 && (
@@ -141,16 +138,14 @@ export default function ListPage({ section }) {
           {ready && filtered.length > 0 && (
             <>
               {summariesError && (
-                <p role="alert" className="mb-6 border border-shell px-4 py-3 text-ash">
+                <p role="alert" className="paper cut-b mb-8 px-5 py-4">
                   Failed to load some descriptions and images. {summariesError.message}
                 </p>
               )}
               <EntryGrid entries={shown.map((title) => ({ title, section }))} summaries={summaries} />
               {filtered.length > visible && (
-                <div className="mt-14 text-center">
-                  <Button variant="ghost" onClick={() => setVisible((count) => count + PAGE_SIZE)}>
-                    Show more entries
-                  </Button>
+                <div className="mt-16 text-center">
+                  <Button onClick={() => setVisible((count) => count + PAGE_SIZE)}>Show more entries</Button>
                 </div>
               )}
             </>

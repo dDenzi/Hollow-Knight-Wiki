@@ -1,4 +1,4 @@
-export const API_URL = import.meta.env.VITE_WIKI_API_URL || 'https://hollowknight.wiki/api.php';
+export const API_URL = import.meta.env.VITE_WIKI_API_URL || 'https://hollowknight.wiki/mw/api.php';
 
 export const WIKI_ORIGIN = new URL(API_URL).origin;
 

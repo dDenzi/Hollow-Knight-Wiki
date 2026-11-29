@@ -21,15 +21,15 @@ export default function SearchBar({ value, onChange, label }) {
       <span className="sr-only">{label}</span>
       <svg
         viewBox="0 0 24 24"
-        className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ash"
+        className="pointer-events-none absolute left-4 top-1/2 size-6 -translate-y-1/2 text-ink"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
         aria-hidden="true"
       >
-        <path d="M10 3 L17 10 L10 17 L3 10 Z" />
-        <path d="M15 15 L21 21" strokeLinecap="round" />
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="M15 15 L21 21" />
       </svg>
       <input
         ref={inputRef}
@@ -41,7 +41,7 @@ export default function SearchBar({ value, onChange, label }) {
         className="search-input"
       />
       {!value && (
-        <kbd className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 border border-shell px-2 font-display text-xs text-ash sm:block">
+        <kbd className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded border-2 border-ink bg-paper-dark px-2 font-display text-xs font-bold text-ink sm:block">
           /
         </kbd>
       )}

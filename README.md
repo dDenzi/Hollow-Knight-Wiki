@@ -21,7 +21,7 @@ Deploy to Vercel by importing the repository. `vercel.json` already rewrites eve
 
 ## Changing the API address
 
-The endpoint defaults to `https://hollowknight.wiki/api.php`. To use another one, copy `.env.example` to `.env` and edit `VITE_WIKI_API_URL`.
+The endpoint defaults to `https://hollowknight.wiki/mw/api.php`. To use another one, copy `.env.example` to `.env` and edit `VITE_WIKI_API_URL`.
 
 ## Structure
 
@@ -29,7 +29,8 @@ The endpoint defaults to `https://hollowknight.wiki/api.php`. To use another one
 src/
   config/      section definitions (which wiki category feeds which page)
   services/    api.js (requests and caching), parsePage.js (wiki HTML to data), urls.js
-  hooks/       useAsync, useSummaries, useDocumentTitle
+  hooks/       useAsync, useSummaries, useDocumentTitle, useVisitCounter
+  utils/       decor.js (tilt, sticker and shuffle helpers for the card decorations)
   context/     favourites stored in localStorage
   components/  layout/, ui/, and the feature components (cards, filters, article body)
   pages/       Home, ListPage, DetailPage, Favourites, Wander, NotFound

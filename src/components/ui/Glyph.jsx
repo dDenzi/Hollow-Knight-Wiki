@@ -22,13 +22,6 @@ const SHAPES = {
       <path d="M4 21 V9 L12 2 L20 9 V21 Z" />
       <path d="M9 21 V13.5 L12 10.5 L15 13.5 V21" />
     </>
-  ),
-  bookmark: <path d="M6 3 H18 V21 L12 16.5 L6 21 Z" />,
-  compass: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 6 L14.5 12 L12 18 L9.5 12 Z" />
-    </>
   )
 };
 
@@ -39,7 +32,7 @@ export default function Glyph({ name, className = '' }) {
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.4"
+      strokeWidth="1.7"
       strokeLinejoin="round"
       strokeLinecap="round"
       aria-hidden="true"

@@ -5,12 +5,12 @@ const OPTIONS = [
 
 export default function SortToggle({ value, onChange }) {
   return (
-    <div role="group" aria-label="Sort order" className="flex">
+    <div role="group" aria-label="Sort order" className="flex gap-2">
       {OPTIONS.map((option) => (
         <button
           key={option.id}
           type="button"
-          className="letter px-4 first:border-r-0"
+          className="coin px-4"
           aria-pressed={value === option.id}
           onClick={() => onChange(option.id)}
         >
